@@ -3,9 +3,9 @@
   "notes": "Mac YouTube fix: auto-installs deno JS runtime, yt-dlp-ejs, certifi SSL, and built-in ffmpeg.",
   "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/VIVEK_EDITOR_MediaGrab_Universal_v0.2.6.zip",
   "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/com.vivekeditor.mediagrab_0.2.6.ccx",
-  "ccxSha256": "f80ec53fd7b1012f99b2921bcd38c0cca15dcb01dd6c19a003c9bb94d4383a5e",
+  "ccxSha256": "93d5703daeeb357dca663624c940082ef0968b9c108b827b447a857051e58ed0",
   "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "ec241050edfab49799a7a0ee087afbc11466f1ff00d677db2f72ab7a7750e7a9",
+  "helperWinSha256": "5b329acf0f1e8ac0d5474ce3bd860879176d0db4617b2aa8aeb2fd7f77778d7f",
   "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/mediagrab_helper.py",
-  "helperMacSha256": "2cbb47ac8878346e27887dc086f1753bd3f529deb207ed405d03a0ba7f1427b0"
+  "helperMacSha256": "bfe31c29daed3af1c10e6e62debc442723908d05dbbe194554be2b221a3be1d6"
 }
