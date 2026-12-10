@@ -1,11 +1,11 @@
 {
-  "latestVersion": "0.2.4",
-  "notes": "Live auto-update banner + background 1-click update added.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.4/VIVEK_EDITOR_MediaGrab_Universal_v0.2.4.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.4/com.vivekeditor.mediagrab_0.2.4.ccx",
-  "ccxSha256": "04bf469ea0e9f6644af6360bff5314c87570e176c3e278617a9b45755cc54259",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.4/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "9004f840e03424d3df6b800f561edc12889939de395930186ab22737accfce93",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.4/mediagrab_helper.py",
-  "helperMacSha256": "7e88d7ff508508b60a061f2b75a308825905442d339f37bd0ffb742f61ebb48e"
+  "latestVersion": "0.2.5",
+  "notes": "Silent automatic background updates (Win + Mac) enabled.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/VIVEK_EDITOR_MediaGrab_Universal_v0.2.5.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/com.vivekeditor.mediagrab_0.2.5.ccx",
+  "ccxSha256": "8d84ac3ea8ea2729aa63b0da802c77c3cb9063251af813a7293c23166a0e9c26",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "3cdf0e4dcc0c13e16185a97bbdc90aa31e38064b219695227f76d1747f3fcc5a",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/mediagrab_helper.py",
+  "helperMacSha256": "a33061b243af64b1bb2f80d29eb421d19202fcd5ca3b1e73c6a501b4bda955a2"
 }
