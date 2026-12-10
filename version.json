@@ -1,11 +1,11 @@
 {
-  "latestVersion": "0.2.5",
-  "notes": "Silent automatic background updates (Win + Mac) enabled.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/VIVEK_EDITOR_MediaGrab_Universal_v0.2.5.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/com.vivekeditor.mediagrab_0.2.5.ccx",
-  "ccxSha256": "8d84ac3ea8ea2729aa63b0da802c77c3cb9063251af813a7293c23166a0e9c26",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "3cdf0e4dcc0c13e16185a97bbdc90aa31e38064b219695227f76d1747f3fcc5a",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.5/mediagrab_helper.py",
-  "helperMacSha256": "a33061b243af64b1bb2f80d29eb421d19202fcd5ca3b1e73c6a501b4bda955a2"
+  "latestVersion": "0.2.6",
+  "notes": "Mac YouTube fix: auto-installs deno JS runtime, yt-dlp-ejs, certifi SSL, and built-in ffmpeg.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/VIVEK_EDITOR_MediaGrab_Universal_v0.2.6.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/com.vivekeditor.mediagrab_0.2.6.ccx",
+  "ccxSha256": "f80ec53fd7b1012f99b2921bcd38c0cca15dcb01dd6c19a003c9bb94d4383a5e",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "ec241050edfab49799a7a0ee087afbc11466f1ff00d677db2f72ab7a7750e7a9",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.2.6/mediagrab_helper.py",
+  "helperMacSha256": "2cbb47ac8878346e27887dc086f1753bd3f529deb207ed405d03a0ba7f1427b0"
 }
