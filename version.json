@@ -1,11 +1,11 @@
 {
-  "latestVersion": "0.3.0",
-  "notes": "Live Admin Control, Remote Photo/UI Sync, Device Counter, and Team Chat added.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.0/VIVEK_EDITOR_MediaGrab_Universal_v0.3.0.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.0/com.vivekeditor.mediagrab_0.3.0.ccx",
-  "ccxSha256": "e281eecd9774042bee788ce081e8858ce6c0d027fbbe39f3038ab95f919f2b5b",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.0/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "a74690ab1f051619ab93715f334d6b42f71d2da98e9b0092200fd5b826eea132",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.0/mediagrab_helper.py",
-  "helperMacSha256": "f1929db723fa0c8452db6b8b88d698b6226f445f7bccb0559ce327a034c89692"
+  "latestVersion": "0.3.1",
+  "notes": "Fixed HTTP 416 download errors, improved helper auto-update swap loop, and hardened platform fallbacks.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.1/VIVEK_EDITOR_MediaGrab_Universal_v0.3.1.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.1/com.vivekeditor.mediagrab_0.3.1.ccx",
+  "ccxSha256": "89eae512efccf83a7a90e40e5caa3cdcc68527aad3e5de4736630c293504040d",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.1/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "13cafa7ec8ab2d4effc9555b34a744828d0709c360e90384376380b6cf5ab924",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.3.1/mediagrab_helper.py",
+  "helperMacSha256": "a891f3d0fac9b56b169dd805246fff9a76cb6d389ff145a4093b5aed1122809b"
 }
