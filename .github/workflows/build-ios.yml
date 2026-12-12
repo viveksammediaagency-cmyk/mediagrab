@@ -1,0 +1,71 @@
+name: Build iOS App IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      ios_version:
+        description: "iOS version name (e.g. 1.0.0)"
+        required: false
+        default: "1.0.0"
+      ios_code:
+        description: "iOS build number"
+        required: false
+        default: "1"
+  push:
+    paths:
+      - "mobile/VIVEK_iOS_App_src.zip"
+      - ".github/workflows/build-ios.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Unpack iOS source
+        run: |
+          rm -rf build_ios
+          mkdir -p build_ios
+          unzip -q -o mobile/VIVEK_iOS_App_src.zip -d build_ios
+
+      - name: Generate Xcode project and build unsigned IPA
+        working-directory: build_ios
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project VIVEKMediaGrab.xcodeproj \
+            -scheme VIVEKMediaGrab \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          mkdir -p Payload ../dist_ios
+          cp -R "build/Build/Products/Release-iphoneos/VIVEK MediaGrab.app" Payload/
+          IOS_VER="${{ github.event.inputs.ios_version || '1.0.0' }}"
+          zip -qry "../dist_ios/VIVEK-MediaGrab-iOS-v${IOS_VER}.ipa" Payload
+          ls -lh ../dist_ios/
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VIVEK-MediaGrab-iOS-IPA
+          path: dist_ios/*.ipa
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-v${{ github.event.inputs.ios_version || '1.0.0' }}
+          name: VIVEK MediaGrab iOS App v${{ github.event.inputs.ios_version || '1.0.0' }}
+          body: |
+            Official VIVEK MediaGrab iOS App (.ipa for Sideloadly / AltStore / Apple Developer signing) with Vivek photo icon, Wi-Fi Share, Team Chat, Grab Links, and Live Online Auto-Update.
+          files: dist_ios/*.ipa
