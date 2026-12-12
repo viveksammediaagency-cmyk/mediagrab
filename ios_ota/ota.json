@@ -1,0 +1,9 @@
+{
+  "webVersion": "1.0.1",
+  "webBundleUrl": "https://raw.githubusercontent.com/viveksammediaagency-cmyk/mediagrab/main/android_ota/app_bundle.html",
+  "ipaVersion": "1.0.0",
+  "ipaVersionCode": 1,
+  "ipaUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/ios-v1.0.0/VIVEK-MediaGrab-iOS-v1.0.0.ipa",
+  "logoUrl": "https://raw.githubusercontent.com/viveksammediaagency-cmyk/mediagrab/main/android_ota/logo.png",
+  "changelog": "Unified Android & iOS live OTA bundle v1.0.1"
+}
