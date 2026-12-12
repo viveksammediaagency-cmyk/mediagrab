@@ -1,11 +1,11 @@
 {
-  "latestVersion": "0.4.1",
-  "notes": "Fixed duplicate devices per PC, accurate Mac/Windows OS detection, 25s heartbeat, and cleaner offline status handling.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/VIVEK_EDITOR_MediaGrab_Universal_v0.4.1.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/com.vivekeditor.mediagrab_0.4.1.ccx",
-  "ccxSha256": "189f57fec4f7bb51d148dd66d700e91296f5a9ec0794c9b7bd35149ccea42e88",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "216070f2cce53327a1d06068685e718c94e720bd933e488d8bc3cc75b0d80b4c",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/mediagrab_helper.py",
-  "helperMacSha256": "482f8d5dbb6094a22143d452c190943143634126cf0cc83f04f6227fac2ddaee"
+  "latestVersion": "0.4.2",
+  "notes": "Added LocalSend-style Wi-Fi Share (unlimited file size over local Wi-Fi into Downloads/VIVEK_MediaGrab/LocalShare), upload lock, Google Drive link button, and dashboard storage cleanup.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/VIVEK_EDITOR_MediaGrab_Universal_v0.4.2.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/com.vivekeditor.mediagrab_0.4.2.ccx",
+  "ccxSha256": "03fbc2e9345d74820431e6dfac5219556dd5c13956d8c9fe0aca653090e355ab",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "018c3c2557fdf4d6a3ec4b92e3932c79587a031cc8837c32aeabe5e8bdd3136a",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/mediagrab_helper.py",
+  "helperMacSha256": "a2f809287bf4e0c29ef29a94e379d983f4ebe374a0f4427be0adc236c6627e95"
 }
