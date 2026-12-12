@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>VIVEK MediaGrab</title>
+  <!-- VIVEK_OTA_VALID -->
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(15, 22, 38, 0.86);
+      --card2: rgba(20, 29, 50, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6ff;
+      --muted: #8ea0c6;
+      --accent: #6366f1;
+      --cyan: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at top right, rgba(99,102,241,0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(34,211,238,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app-shell {
+      display: flex; flex-direction: column;
+      height: 100%; width: 100%;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; border: 2px solid #e09f2d;
+      box-shadow: 0 0 14px rgba(224,159,45,0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pill {
+      font-size: 10px; font-weight: 700; padding: 5px 9px; border-radius: 999px;
+      border: 1px solid rgba(34,197,94,0.35); background: rgba(34,197,94,0.14); color: #86efac;
+      white-space: nowrap;
+    }
+    .pill.off { border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.14); color: #fcd34d; }
+    .banner {
+      background: linear-gradient(90deg, rgba(99,102,241,0.22), rgba(34,211,238,0.18));
+      border-bottom: 1px solid rgba(99,102,241,0.35);
+      padding: 8px 14px; font-size: 12px; color: #e0e7ff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0;
+    }
+    .hidden { display: none !important; }
+    .content {
+      flex: 1; overflow-y: auto; padding: 12px 12px 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 13px; margin-bottom: 11px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.32);
+      animation: fadeUp 0.22s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card-title { font-size: 13.5px; font-weight: 700; }
+    .sub { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: #cbd5e1;
+      background: rgba(0,0,0,0.32); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; word-break: break-all;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 13px; font-size: 12.5px; font-weight: 700;
+      color: var(--text); background: var(--card2);
+      cursor: pointer; text-align: center; transition: transform 0.1s, opacity 0.15s;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      border-color: rgba(99,102,241,0.6); color: #fff;
+      box-shadow: 0 6px 18px rgba(99,102,241,0.3);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      border-color: rgba(34,211,238,0.45); color: #fff;
+    }
+    .btn-ok { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.45); color: #86efac; }
+    .btn-err { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 10px; }
+    .grow { flex: 1; min-width: 0; }
+    .input {
+      width: 100%; background: rgba(6, 9, 17, 0.85); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; font-size: 13px; outline: none;
+    }
+    .input:focus { border-color: var(--cyan); }
+    .peer-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 11px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .peer-name { font-weight: 700; font-size: 13px; }
+    .peer-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pbar {
+      width: 100%; height: 7px; border-radius: 999px; overflow: hidden;
+      background: rgba(255,255,255,0.08); margin-top: 7px;
+    }
+    .pbar > div {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--accent));
+      transition: width 0.2s ease;
+    }
+    /* Chat */
+    .chat-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+    .msg-bubble {
+      max-width: 88%; padding: 9px 12px; border-radius: 14px;
+      background: rgba(21, 30, 52, 0.92); border: 1px solid var(--border);
+      align-self: flex-start; font-size: 13px; line-height: 1.4;
+    }
+    .msg-bubble.mine {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(79,70,229,0.34), rgba(14,165,233,0.22));
+      border-color: rgba(99,102,241,0.4);
+    }
+    .msg-bubble.admin {
+      background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(99,102,241,0.22));
+      border-color: rgba(245,158,11,0.45);
+    }
+    .msg-meta { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+    .msg-quote {
+      font-size: 11px; color: #c7d2fe; background: rgba(0,0,0,0.28);
+      border-left: 2px solid var(--cyan); padding: 4px 7px; border-radius: 6px; margin-bottom: 5px;
+    }
+    .emoji-bar { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 6px; }
+    .emoji-btn {
+      font-size: 17px; padding: 4px 7px; border-radius: 9px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chat-composer {
+      background: rgba(10,14,26,0.96); border-top: 1px solid var(--border);
+      padding: 8px 10px; flex-shrink: 0;
+    }
+    .navbar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 7px 8px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(9, 13, 24, 0.96);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 4px; border-radius: 12px; color: var(--muted);
+      font-size: 10.5px; font-weight: 700; cursor: pointer; position: relative;
+    }
+    .nav-btn.active {
+      color: #fff; background: rgba(99,102,241,0.22);
+      box-shadow: inset 0 0 0 1px rgba(99,102,241,0.45);
+    }
+    .nav-ico { font-size: 17px; line-height: 1.1; }
+    .badge {
+      position: absolute; top: 3px; right: 12px;
+      background: var(--err); color: #fff; font-size: 9px; font-weight: 800;
+      padding: 1px 5px; border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <img id="brandLogo" src="logo.png" alt="VIVEK" onerror="this.src='file:///android_asset/webapp/logo.png'" />
+      <div style="min-width:0">
+        <div id="brandTitle" class="brand-title">VIVEK MediaGrab</div>
+        <div id="brandSub" class="brand-sub">Wi-Fi Share • Team Chat • Live OTA</div>
+      </div>
+    </div>
+    <div id="netBadge" class="pill">Wi-Fi Connecting...</div>
+  </header>
+
+  <div id="apkUpdateBanner" class="banner hidden">
+    <span id="apkUpdateText">New App Update Available!</span>
+    <button id="apkUpdateBtn" class="btn btn-primary btn-sm" onclick="startApkUpdate()">Update App</button>
+  </div>
+  <div id="remoteBanner" class="banner hidden"></div>
+
+  <!-- Tab 1: Wi-Fi Share -->
+  <main id="tab-lan" class="content">
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">Fast Wi-Fi Share (No Size Limit)</div>
+        <span id="lanServerPortChip" class="pill">Port 18496</span>
+      </div>
+      <div class="sub">Bina cloud storage ke same Wi-Fi par PC / Mac / Phone mein full-speed file bhejein aur receive karein. Saved folder: <strong>Downloads/VIVEK_MediaGrab</strong></div>
+      <div id="pickedBox" class="mono" style="margin-top:9px;">Koi file select nahi hai. Niche button se video, audio, zip ya photo chunein.</div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-primary grow" onclick="pickFilesNative()">Pick Files (Any Size)</button>
+        <button class="btn" onclick="scanLanNow()">Scan Wi-Fi</button>
+        <button class="btn" onclick="openDownloadsNative()">Downloads</button>
+      </div>
+      <div id="lanStatusMsg" class="sub" style="margin-top:7px;"></div>
+    </div>
+
+    <div id="incomingWrap" class="hidden"></div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">Active Devices (Premiere & Team)</div>
+        <span id="peerCountChip" class="pill off">0 Online</span>
+      </div>
+      <div id="peersList" class="sub">Scanning active devices...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">Recent Wi-Fi Transfers</div>
+        <span class="sub">Full Speed</span>
+      </div>
+      <div id="transfersList" class="sub">Abhi koi transfer nahi hua hai.</div>
+    </div>
+  </main>
+
+  <!-- Tab 2: Team Chat -->
+  <main id="tab-chat" class="content hidden">
+    <div class="card" style="padding:10px 12px;">
+      <div class="row">
+        <input id="editorNameInput" class="input grow" placeholder="Apna naam likhein..." style="padding:8px 10px;" />
+        <button class="btn btn-primary btn-sm" onclick="saveEditorName()">Save</button>
+        <button id="soundBtn" class="btn btn-sm" onclick="toggleSound()">Sound: ON</button>
+      </div>
+    </div>
+    <div id="chatMessages" class="chat-list">Loading chat...</div>
+  </main>
+  <div id="chatComposer" class="chat-composer hidden">
+    <div id="replyBar" class="msg-quote hidden" style="display:flex;justify-content:space-between;align-items:center;">
+      <span id="replyPreview"></span>
+      <span style="cursor:pointer;font-weight:800;padding:0 6px;" onclick="clearReply()">✕</span>
+    </div>
+    <div class="emoji-bar" id="emojiBar"></div>
+    <div class="row">
+      <label class="btn btn-sm" style="margin:0;">
+        📎
+        <input id="chatFileInput" type="file" style="display:none;" onchange="uploadChatFile(this)" />
+      </label>
+      <input id="chatInput" class="input grow" placeholder="Message ya link likhein..." onkeydown="if(event.key==='Enter')sendChatMsg()" />
+      <button class="btn btn-primary btn-sm" onclick="sendChatMsg()">Send</button>
+    </div>
+    <div id="chatStatus" class="sub" style="margin-top:4px;"></div>
+  </div>
+
+  <!-- Tab 3: Grab / Send Link -->
+  <main id="tab-grab" class="content hidden">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:6px;">Link Grab / Send to Premiere Pro</div>
+      <div class="sub" style="margin-bottom:10px;">YouTube, Instagram, Google Drive ya Direct Media URL paste karein:</div>
+      <input id="grabUrlInput" class="input" placeholder="https://..." />
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-primary grow" onclick="sendUrlToTeam()">Send Link to PC Chat</button>
+        <button class="btn btn-cyan grow" onclick="downloadDirectUrl()">Save Direct File</button>
+      </div>
+      <div id="grabStatus" class="sub" style="margin-top:8px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:6px;">Owner Dashboard</div>
+      <div class="sub" style="margin-bottom:9px;">Apne saare connected PC, Mac, Phones aur Team Users ko monitor/manage karein:</div>
+      <button class="btn grow" style="width:100%;" onclick="openUrlNative('https://viveksammediaagency-cmyk.github.io/vivek-ai-premiere/')">Open Owner Command Center</button>
+    </div>
+  </main>
+
+  <!-- Tab 4: Online Updates & Info -->
+  <main id="tab-ota" class="content hidden">
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">Live Online Auto-Update</div>
+        <span class="pill">Active</span>
+      </div>
+      <div class="sub">Yahan se aapka app automatic UI, features, logo aur APK updates online fetch karta hai.</div>
+      <div id="otaDetails" class="mono" style="margin-top:9px;">Checking version...</div>
+      <div id="apkProgWrap" class="hidden" style="margin-top:10px;">
+        <div id="apkProgText" class="sub">Downloading APK... 0%</div>
+        <div class="pbar"><div id="apkProgBar"></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn btn-primary grow" onclick="checkOtaNow(true)">Check Online Update</button>
+        <button id="otaInstallBtn" class="btn btn-ok hidden" onclick="startApkUpdate()">Install New APK</button>
+      </div>
+      <div id="otaStatusMsg" class="sub" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:6px;">This Phone Info</div>
+      <div id="phoneInfoBox" class="mono">Loading...</div>
+    </div>
+  </main>
+
+  <nav class="navbar">
+    <div id="nav-lan" class="nav-btn active" onclick="switchTab('lan')">
+      <span class="nav-ico">📡</span><span>Wi-Fi Share</span>
+    </div>
+    <div id="nav-chat" class="nav-btn" onclick="switchTab('chat')">
+      <span class="nav-ico">💬</span><span>Team Chat</span>
+      <span id="chatUnreadBadge" class="badge hidden">0</span>
+    </div>
+    <div id="nav-grab" class="nav-btn" onclick="switchTab('grab')">
+      <span class="nav-ico">🎬</span><span>Grab Link</span>
+    </div>
+    <div id="nav-ota" class="nav-btn" onclick="switchTab('ota')">
+      <span class="nav-ico">⚡</span><span>Update</span>
+    </div>
+  </nav>
+</div>
+
+<script>
+const SB_URL = "https://oiahrdplhogbvtryvzju.supabase.co";
+const SB_KEY = "sb_publishable_mkNpRqT0ZWmjivKHCOiUfA_qkN2ATYy";
+const SB_ANON_JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pYWhyZHBsaG9nYnZ0cnl2emp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Njk1MjIsImV4cCI6MjExMjU0NTUyMn0.eobSY8ypI1DdzNlJ41XAHfVd_Q2vk38GjfJ-8HdNwW4";
+
+const $ = (id) => document.getElementById(id);
+const hasNative = () => typeof window.VivekNative !== "undefined";
+
+let deviceInfo = { deviceId: "ve-and-web", editorName: "Vivek Mobile", hostName: "Android", os: "Android", osDetail: "Android", lanIp: "", lanPort: 18496, apkVersion: "1.0.0", apkCode: 1, webVersion: "1.0.0", logoPath: "logo.png" };
+let activeTab = "lan";
+let cloudPeers = [];
+let lanState = { lanIp: "", lanPort: 18496, peers: [], incoming: [], outgoing: [], pickedFiles: [] };
+let syncedStates = {};
+let replyTo = null;
+let lastMsgId = 0;
+let unreadCount = 0;
+let soundOn = true;
+let pendingApkUrl = "";
+let pendingApkVer = "";
+
+function sbHeaders(extra) {
+  return Object.assign({
+    "apikey": SB_KEY,
+    "Authorization": "Bearer " + SB_ANON_JWT,
+    "Content-Type": "application/json"
+  }, extra || {});
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function fmtBytes(n) {
+  const b = Number(n || 0);
+  if (b < 1024) return b + " B";
+  if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+  if (b < 1073741824) return (b / 1048576).toFixed(1) + " MB";
+  return (b / 1073741824).toFixed(2) + " GB";
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  ["lan", "chat", "grab", "ota"].forEach((t) => {
+    $("tab-" + t).classList.toggle("hidden", t !== tab);
+    $("nav-" + t).classList.toggle("active", t === tab);
+  });
+  $("chatComposer").classList.toggle("hidden", tab !== "chat");
+  if (tab === "chat") {
+    unreadCount = 0;
+    $("chatUnreadBadge").classList.add("hidden");
+    syncChat();
+  }
+}
+
+function refreshDeviceInfo() {
+  if (!hasNative()) return;
+  try {
+    deviceInfo = JSON.parse(window.VivekNative.getDeviceInfo());
+    soundOn = window.VivekNative.getSetting("chat_sound", "on") !== "off";
+    $("soundBtn").textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+    $("editorNameInput").value = deviceInfo.editorName || "Vivek Mobile";
+    if (deviceInfo.logoPath) $("brandLogo").src = deviceInfo.logoPath;
+    if (deviceInfo.lanIp) {
+      $("netBadge").textContent = deviceInfo.lanIp;
+      $("netBadge").classList.remove("off");
+    } else {
+      $("netBadge").textContent = "Mobile Data / Offline";
+      $("netBadge").classList.add("off");
+    }
+    $("lanServerPortChip").textContent = "Port " + (deviceInfo.lanPort || 18496);
+    $("phoneInfoBox").textContent =
+      "Name: " + deviceInfo.editorName +
+      "\nDevice ID: " + deviceInfo.deviceId +
+      "\nModel: " + deviceInfo.hostName +
+      "\nOS: " + deviceInfo.osDetail +
+      "\nWi-Fi IP: " + (deviceInfo.lanIp || "Not on Wi-Fi") + ":" + (deviceInfo.lanPort || 18496);
+    $("otaDetails").textContent =
+      "App APK Version: v" + deviceInfo.apkVersion + " (Build " + deviceInfo.apkCode + ")" +
+      "\nLive UI Bundle: v" + deviceInfo.webVersion;
+  } catch {}
+}
+
+function saveEditorName() {
+  const val = ($("editorNameInput").value || "").trim();
+  if (!val) return;
+  deviceInfo.editorName = val;
+  if (hasNative()) window.VivekNative.saveSetting("editor_name", val);
+  sendHeartbeat();
+  $("chatStatus").textContent = "Name saved: " + val;
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+  if (hasNative()) window.VivekNative.saveSetting("chat_sound", soundOn ? "on" : "off");
+}
+
+function pickFilesNative() {
+  if (hasNative()) window.VivekNative.pickLanFiles();
+}
+function openDownloadsNative() {
+  if (hasNative()) window.VivekNative.openDownloadsFolder();
+}
+function openUrlNative(u) {
+  if (hasNative()) window.VivekNative.openExternalUrl(u);
+  else window.open(u, "_blank");
+}
+
+async function scanLanNow() {
+  $("lanStatusMsg").textContent = "Scanning Wi-Fi & active team devices...";
+  await refreshCloudPeers();
+  if (hasNative()) {
+    const eps = cloudPeers.map((p) => p.lan_ip).filter(Boolean);
+    window.VivekNative.scanLan(JSON.stringify(eps));
+  }
+  setTimeout(() => { $("lanStatusMsg").textContent = ""; }, 1800);
+}
+
+function refreshLocalLanState() {
+  if (!hasNative()) return;
+  try {
+    lanState = JSON.parse(window.VivekNative.getLanState());
+  } catch { return; }
+
+  const files = lanState.pickedFiles || [];
+  if (!files.length) {
+    $("pickedBox").textContent = "Koi file select nahi hai. 'Pick Files' dabakar video, audio ya photo select karein.";
+  } else {
+    const tot = files.reduce((a, b) => a + Number(b.size || 0), 0);
+    $("pickedBox").innerHTML = files.map((f) => "• " + esc(f.name) + " (" + fmtBytes(f.size) + ")").join("<br>") +
+      "<div style='margin-top:4px;color:#67e8f9;'>Ready: " + files.length + " file(s) · " + fmtBytes(tot) + "</div>";
+  }
+
+  renderPeers();
+  renderIncoming();
+  renderTransfers();
+}
+
+function getMergedPeers() {
+  const map = {};
+  (cloudPeers || []).forEach((c) => {
+    if (!c || !c.device_id || c.device_id === deviceInfo.deviceId) return;
+    let ip = "", port = 18496;
+    const ep = String(c.lan_ip || "");
+    if (ep.includes(":")) {
+      const pts = ep.split(":");
+      ip = pts[0]; port = Number(pts[1]) || 18496;
+    }
+    map[c.device_id] = {
+      deviceId: c.device_id,
+      editorName: c.editor_name || c.host_name || "Editor",
+      hostName: c.host_name || "",
+      os: c.os || "PC",
+      lanIp: ip, lanPort: port,
+      directOk: false
+    };
+  });
+  (lanState.peers || []).forEach((p) => {
+    const prev = map[p.deviceId] || {};
+    map[p.deviceId] = {
+      deviceId: p.deviceId,
+      editorName: p.editorName || prev.editorName || "Editor",
+      hostName: p.hostName || prev.hostName || "",
+      os: p.os || prev.os || "PC",
+      lanIp: p.lanIp || prev.lanIp || "",
+      lanPort: p.lanPort || prev.lanPort || 18496,
+      directOk: true
+    };
+  });
+  return Object.values(map).sort((a, b) => String(a.editorName).localeCompare(String(b.editorName)));
+}
+
+function renderPeers() {
+  const list = getMergedPeers();
+  $("peerCountChip").textContent = list.length + " Online";
+  $("peerCountChip").classList.toggle("off", list.length === 0);
+  const el = $("peersList");
+  if (!list.length) {
+    el.innerHTML = "<div class='sub'>Abhi koi dusra PC ya Phone online nahi dikh raha. Confirm karein PC par MediaGrab / Premiere open hai.</div>";
+    return;
+  }
+  el.innerHTML = list.map((p) => {
+    const tag = p.directOk ? "Direct Wi-Fi ⚡" : (p.lanIp ? "Same Team" : "No IP");
+    return `<div class="peer-item">
+      <div style="min-width:0">
+        <div class="peer-name">${esc(p.editorName)}</div>
+        <div class="peer-meta">${esc(p.os)}${p.hostName ? " · " + esc(p.hostName) : ""} · ${esc(tag)}</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="sendToPeer('${esc(p.deviceId)}','${esc(p.lanIp)}',${Number(p.lanPort || 18496)})">Send</button>
+    </div>`;
+  }).join("");
+}
+
+function renderIncoming() {
+  const wrap = $("incomingWrap");
+  const pending = (lanState.incoming || []).filter((t) => t.status === "pending" || t.status === "downloading" || t.status === "need_push");
+  if (!pending.length) {
+    wrap.classList.add("hidden");
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.classList.remove("hidden");
+  wrap.innerHTML = pending.map((t) => {
+    const fname = (t.files || []).map((f) => f.name).join(", ");
+    const pct = t.totalBytes > 0 ? Math.min(100, Math.round((t.receivedBytes * 100) / t.totalBytes)) : 0;
+    const btns = t.status === "pending"
+      ? `<div class="row" style="margin-top:9px;">
+           <button class="btn btn-ok grow" onclick="acceptTransfer('${esc(t.transferId)}')">Accept & Save</button>
+           <button class="btn btn-err" onclick="declineTransfer('${esc(t.transferId)}')">Decline</button>
+         </div>`
+      : `<div class="sub" style="margin-top:7px;">Receiving... ${pct}% (${t.speedMbps || 0} MB/s)</div>
+         <div class="pbar"><div style="width:${pct}%"></div></div>`;
+    return `<div class="card" style="border-color:rgba(34,211,238,0.5);">
+      <div class="card-hd">
+        <div class="card-title">Incoming from ${esc(t.senderName)}</div>
+        <span class="pill">${fmtBytes(t.totalBytes)}</span>
+      </div>
+      <div class="sub">${esc(fname)}</div>
+      ${btns}
+    </div>`;
+  }).join("");
+}
+
+function renderTransfers() {
+  const rows = [];
+  (lanState.incoming || []).forEach((t) => rows.push({ dir: "IN", who: t.senderName, status: t.status, files: t.files, done: t.receivedBytes, tot: t.totalBytes, speed: t.speedMbps, err: t.error }));
+  (lanState.outgoing || []).forEach((t) => rows.push({ dir: "OUT", who: t.targetIp || "Peer", status: t.status, files: t.files, done: t.sentBytes, tot: t.totalBytes, speed: t.speedMbps, err: t.error }));
+  const el = $("transfersList");
+  if (!rows.length) { el.textContent = "Abhi koi transfer nahi hua hai."; return; }
+  el.innerHTML = rows.slice(0, 6).map((r) => {
+    const names = (r.files || []).map((f) => f.name).join(", ");
+    const pct = r.tot > 0 ? Math.min(100, Math.round((r.done * 100) / r.tot)) : 0;
+    return `<div class="peer-item" style="display:block;">
+      <div class="row" style="justify-content:space-between;">
+        <strong style="font-size:12px;">${r.dir === "IN" ? "⬇ From " : "⬆ To "}${esc(r.who)}</strong>
+        <span class="sub">${esc(r.status)}${r.speed ? " · " + r.speed + " MB/s" : ""}</span>
+      </div>
+      <div class="sub" style="margin-top:2px;">${esc(names)} (${fmtBytes(r.tot)})</div>
+      ${r.err ? `<div style="color:#fca5a5;font-size:11px;">${esc(r.err)}</div>` : ""}
+      <div class="pbar"><div style="width:${r.status === 'completed' ? 100 : pct}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+async function sendToPeer(targetDid, ip, port) {
+  if (!hasNative()) return;
+  const raw = window.VivekNative.createOutgoingOffer(targetDid, ip, Number(port || 18496));
+  const res = JSON.parse(raw || "{}");
+  if (!res.ok) {
+    $("lanStatusMsg").textContent = res.error || "Send failed";
+    return;
+  }
+  const tr = res.transfer;
+  await fetch(SB_URL + "/rest/v1/lan_offers", {
+    method: "POST",
+    headers: sbHeaders({ "Prefer": "resolution=merge-duplicates" }),
+    body: JSON.stringify({
+      transfer_id: tr.transferId,
+      sender_device_id: deviceInfo.deviceId,
+      sender_name: deviceInfo.editorName,
+      sender_host: deviceInfo.hostName,
+      sender_ip: tr.senderIp || deviceInfo.lanIp || "",
+      sender_port: Number(tr.senderPort || deviceInfo.lanPort || 18496),
+      target_device_id: targetDid,
+      target_ip: ip || "",
+      target_port: Number(port || 18496),
+      files_json: JSON.stringify(tr.files || []),
+      total_bytes: Number(tr.totalBytes || 0),
+      status: "pending"
+    })
+  }).catch(() => {});
+  $("lanStatusMsg").textContent = "Offer bhej diya gaya hai! Samne wale PC par Accept par click karein.";
+  refreshLocalLanState();
+}
+
+function acceptTransfer(tid) {
+  if (hasNative()) window.VivekNative.acceptTransfer(tid);
+  patchLanOffer(tid, { status: "downloading", target_ip: deviceInfo.lanIp || "", target_port: Number(deviceInfo.lanPort || 18496) });
+}
+function declineTransfer(tid) {
+  if (hasNative()) window.VivekNative.declineTransfer(tid);
+  patchLanOffer(tid, { status: "declined" });
+}
+async function patchLanOffer(tid, patch) {
+  try {
+    await fetch(SB_URL + "/rest/v1/lan_offers?transfer_id=eq." + encodeURIComponent(tid), {
+      method: "PATCH",
+      headers: sbHeaders(),
+      body: JSON.stringify(Object.assign({ updated_at: new Date().toISOString() }, patch))
+    });
+  } catch {}
+}
+
+async function refreshCloudPeers() {
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/list_active_lan_peers", {
+      method: "POST", headers: sbHeaders(), body: "{}"
+    });
+    if (r.ok) {
+      const rows = await r.json();
+      if (Array.isArray(rows)) cloudPeers = rows;
+    }
+  } catch {}
+  renderPeers();
+}
+
+async function pollSupabaseOffers() {
+  try {
+    const myDid = deviceInfo.deviceId;
+    const r = await fetch(SB_URL + "/rest/v1/lan_offers?target_device_id=eq." + encodeURIComponent(myDid) + "&status=eq.pending&order=created_at.desc&limit=5", {
+      headers: sbHeaders()
+    });
+    if (r.ok && hasNative()) {
+      const rows = await r.json();
+      const now = Date.now();
+      (rows || []).forEach((row) => {
+        if (now - new Date(row.created_at).getTime() > 15 * 60 * 1000) return;
+        let files = [];
+        try { files = JSON.parse(row.files_json || "[]"); } catch {}
+        window.VivekNative.registerIncomingOffer(JSON.stringify({
+          transferId: row.transfer_id,
+          senderDeviceId: row.sender_device_id,
+          senderName: row.sender_name,
+          senderHost: row.sender_host,
+          senderIp: row.sender_ip,
+          senderPort: row.sender_port,
+          files,
+          totalBytes: Number(row.total_bytes || 0)
+        }));
+      });
+    }
+    // Report incoming states back
+    (lanState.incoming || []).forEach((t) => {
+      const k = t.transferId + ":" + t.status;
+      if (!syncedStates[k] && (t.status === "need_push" || t.status === "completed" || t.status === "error")) {
+        syncedStates[k] = true;
+        patchLanOffer(t.transferId, {
+          status: t.status,
+          target_ip: deviceInfo.lanIp || "",
+          target_port: Number(deviceInfo.lanPort || 18496),
+          received_bytes: Number(t.receivedBytes || 0),
+          speed_mbps: Number(t.speedMbps || 0),
+          error: String(t.error || "")
+        });
+      }
+    });
+  } catch {}
+}
+
+async function sendHeartbeat() {
+  refreshDeviceInfo();
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/devices?on_conflict=device_id", {
+      method: "POST",
+      headers: sbHeaders({ "Prefer": "resolution=merge-duplicates,return=representation" }),
+      body: JSON.stringify({
+        device_id: deviceInfo.deviceId,
+        editor_name: deviceInfo.editorName,
+        host_name: deviceInfo.hostName,
+        account_name: "Android App",
+        os: "Android",
+        os_detail: deviceInfo.osDetail,
+        premiere_version: "Mobile",
+        app_version: "app-" + deviceInfo.apkVersion,
+        helper_version: "v" + deviceInfo.webVersion + " (ON)",
+        lan_ip: deviceInfo.lanIp ? (deviceInfo.lanIp + ":" + deviceInfo.lanPort) : "",
+        last_activity: "Mobile App Active",
+        last_seen: new Date().toISOString()
+      })
+    });
+  } catch {}
+}
+
+async function syncRemoteConfig() {
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/app_config?id=eq.1&select=*", { headers: sbHeaders() });
+    if (!r.ok) return;
+    const rows = await r.json();
+    const cfg = rows && rows[0];
+    if (!cfg) return;
+    if (cfg.brand_title) $("brandTitle").textContent = cfg.brand_title;
+    if (cfg.brand_subtitle) $("brandSub").textContent = cfg.brand_subtitle;
+    if (cfg.logo_url) $("brandLogo").src = cfg.logo_url + "?v=" + encodeURIComponent(cfg.updated_at || "1");
+    if (cfg.banner_text && cfg.banner_text.trim()) {
+      $("remoteBanner").textContent = cfg.banner_text;
+      $("remoteBanner").classList.remove("hidden");
+    } else {
+      $("remoteBanner").classList.add("hidden");
+    }
+  } catch {}
+}
+
+/* Team Chat */
+const EMOJIS = ["😀","😂","😍","🔥","❤️","👍","💯","🥳","🚀","✅","🎬","🎵"];
+function initEmojiBar() {
+  $("emojiBar").innerHTML = EMOJIS.map((e) => `<span class="emoji-btn" onclick="addEmoji('${e}')">${e}</span>`).join("");
+}
+function addEmoji(e) {
+  $("chatInput").value += e;
+  $("chatInput").focus();
+}
+function setReply(id, sender, msg) {
+  replyTo = { id, sender, preview: (msg || "").slice(0, 60) };
+  $("replyPreview").textContent = "Replying to " + sender + ": " + replyTo.preview;
+  $("replyBar").classList.remove("hidden");
+  $("chatInput").focus();
+}
+function clearReply() {
+  replyTo = null;
+  $("replyBar").classList.add("hidden");
+}
+
+async function syncChat() {
+  try {
+    const r = await fetch(SB_URL + "/rest/v1/chat_messages?order=id.desc&limit=40", { headers: sbHeaders() });
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (!Array.isArray(rows)) return;
+    const latest = rows[0] ? Number(rows[0].id) : 0;
+    if (lastMsgId > 0 && latest > lastMsgId) {
+      const newest = rows[0];
+      if (newest.device_id !== deviceInfo.deviceId) {
+        if (soundOn && hasNative()) window.VivekNative.playNotifySound();
+        if (activeTab !== "chat") {
+          unreadCount++;
+          $("chatUnreadBadge").textContent = String(unreadCount);
+          $("chatUnreadBadge").classList.remove("hidden");
+        }
+      }
+    }
+    if (latest > lastMsgId) lastMsgId = latest;
+
+    const list = $("chatMessages");
+    list.innerHTML = rows.slice().reverse().map((m) => {
+      const mine = m.device_id === deviceInfo.deviceId && !m.is_admin;
+      const cls = "msg-bubble" + (m.is_admin ? " admin" : (mine ? " mine" : ""));
+      const quote = m.reply_to_id ? `<div class="msg-quote">↩ ${esc(m.reply_to_sender)}: ${esc(m.reply_to_preview)}</div>` : "";
+      const fileCard = m.file_url ? `<div style="margin-top:6px;">
+        <div class="sub">📎 ${esc(m.file_name || "file")} (${fmtBytes(m.file_size)})</div>
+        <button class="btn btn-cyan btn-sm" style="margin-top:4px;" onclick="saveChatFile('${esc(m.file_url)}','${esc(m.file_name || "file")}')">Save to Phone</button>
+      </div>` : "";
+      const urlMatch = String(m.message || "").match(/https?:\/\/[^\s<>"']+/i);
+      const linkBtn = urlMatch ? `<div style="margin-top:5px;"><button class="btn btn-sm" onclick="openUrlNative('${esc(urlMatch[0])}')">Open Link</button></div>` : "";
+      const delBtn = mine ? `<span style="color:#fca5a5;margin-left:8px;cursor:pointer;" onclick="deleteMsg(${Number(m.id)})">Delete</span>` : "";
+      return `<div class="${cls}">
+        <div class="msg-meta">
+          <strong>${esc(m.sender_name || "Editor")}</strong>
+          ${m.is_admin ? '<span style="color:#fcd34d;font-weight:800;">ADMIN</span>' : ''}
+          <span>${new Date(m.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</span>
+          <span style="margin-left:auto;cursor:pointer;color:#67e8f9;" onclick="setReply(${Number(m.id)},'${esc(m.sender_name || "Editor")}','${esc((m.message || m.file_name || "").replace(/'/g,""))}')">Reply</span>
+          ${delBtn}
+        </div>
+        ${quote}
+        <div>${esc(m.message || "")}</div>
+        ${linkBtn}
+        ${fileCard}
+      </div>`;
+    }).join("");
+    if (activeTab === "chat") {
+      $("tab-chat").scrollTop = $("tab-chat").scrollHeight;
+    }
+  } catch {}
+}
+
+async function sendChatMsg() {
+  const txt = ($("chatInput").value || "").trim();
+  if (!txt) return;
+  $("chatInput").value = "";
+  const body = {
+    device_id: deviceInfo.deviceId,
+    sender_name: deviceInfo.editorName,
+    message: txt,
+    is_admin: false
+  };
+  if (replyTo) {
+    body.reply_to_id = replyTo.id;
+    body.reply_to_sender = replyTo.sender;
+    body.reply_to_preview = replyTo.preview;
+    clearReply();
+  }
+  await fetch(SB_URL + "/rest/v1/chat_messages", {
+    method: "POST", headers: sbHeaders(), body: JSON.stringify(body)
+  }).catch(() => {});
+  syncChat();
+}
+
+async function deleteMsg(id) {
+  await fetch(SB_URL + "/rest/v1/chat_messages?id=eq." + id, {
+    method: "DELETE", headers: sbHeaders()
+  }).catch(() => {});
+  syncChat();
+}
+
+async function uploadChatFile(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  $("chatStatus").textContent = "Uploading " + file.name + "...";
+  try {
+    const clean = Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9._-]+/g, "_");
+    const up = await fetch(SB_URL + "/storage/v1/object/chat-files/" + encodeURIComponent(clean), {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_ANON_JWT, "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    if (!up.ok) throw new Error("Upload HTTP " + up.status);
+    const pubUrl = SB_URL + "/storage/v1/object/public/chat-files/" + encodeURIComponent(clean);
+    await fetch(SB_URL + "/rest/v1/chat_messages", {
+      method: "POST", headers: sbHeaders(),
+      body: JSON.stringify({
+        device_id: deviceInfo.deviceId,
+        sender_name: deviceInfo.editorName,
+        message: "Shared file",
+        file_url: pubUrl,
+        file_name: file.name,
+        file_size: file.size,
+        file_type: file.type || ""
+      })
+    });
+    $("chatStatus").textContent = "";
+    syncChat();
+  } catch (e) {
+    $("chatStatus").textContent = "Upload error: " + e.message;
+  }
+  inp.value = "";
+}
+
+function saveChatFile(url, name) {
+  if (hasNative()) window.VivekNative.downloadDirectFile(url, name);
+  else openUrlNative(url);
+}
+
+/* Grab Tab */
+async function sendUrlToTeam() {
+  const u = ($("grabUrlInput").value || "").trim();
+  if (!u.startsWith("http")) { $("grabStatus").textContent = "Valid http/https URL daalein."; return; }
+  await fetch(SB_URL + "/rest/v1/chat_messages", {
+    method: "POST", headers: sbHeaders(),
+    body: JSON.stringify({
+      device_id: deviceInfo.deviceId,
+      sender_name: deviceInfo.editorName,
+      message: "🎬 MediaGrab Link: " + u
+    })
+  });
+  $("grabStatus").textContent = "Link Premiere Team Chat mein bhej diya gaya!";
+}
+
+function downloadDirectUrl() {
+  const u = ($("grabUrlInput").value || "").trim();
+  if (!u.startsWith("http")) { $("grabStatus").textContent = "Valid direct URL daalein."; return; }
+  const fname = (u.split("?")[0].split("/").pop() || "vivek_media.mp4");
+  $("grabStatus").textContent = "Downloading " + fname + "...";
+  if (hasNative()) window.VivekNative.downloadDirectFile(u, fname);
+  else openUrlNative(u);
+}
+
+/* Online Updates */
+function checkOtaNow(manual) {
+  if (!hasNative()) return;
+  if (manual) $("otaStatusMsg").textContent = "Checking online updates...";
+  window.VivekNative.checkOnlineUpdates();
+}
+function startApkUpdate() {
+  if (!pendingApkUrl || !hasNative()) return;
+  $("apkProgWrap").classList.remove("hidden");
+  $("apkUpdateBtn").disabled = true;
+  window.VivekNative.downloadAndInstallApk(pendingApkUrl);
+}
+
+/* Native Callbacks */
+window.onNativeEvent = function(ev) {
+  if (ev === "files_picked_open_share") switchTab("lan");
+  refreshLocalLanState();
+  if (ev && ev.startsWith("lan_need_push:")) {
+    const tid = ev.split(":")[1];
+    patchLanOffer(tid, { status: "need_push", target_ip: deviceInfo.lanIp || "", target_port: Number(deviceInfo.lanPort || 18496) });
+  }
+};
+window.onDirectDownloadDone = function(ok, info) {
+  $("grabStatus").textContent = ok ? ("Saved to Downloads/VIVEK_MediaGrab: " + info) : ("Error: " + info);
+  $("chatStatus").textContent = ok ? ("Saved: " + info) : ("Save failed: " + info);
+};
+window.onOtaResult = function(res) {
+  if (!res || !res.ok) {
+    $("otaStatusMsg").textContent = "Update check: " + ((res && res.error) || "Offline");
+    return;
+  }
+  if (res.apkAvailable && res.apkUrl) {
+    pendingApkUrl = res.apkUrl;
+    pendingApkVer = res.apkVersion;
+    $("apkUpdateText").textContent = "New App v" + res.apkVersion + " ready!";
+    $("apkUpdateBanner").classList.remove("hidden");
+    $("otaInstallBtn").classList.remove("hidden");
+    $("otaStatusMsg").textContent = "Naya App APK v" + res.apkVersion + " available hai!";
+  } else {
+    $("otaStatusMsg").textContent = "App up-to-date hai (UI v" + res.webVersion + " · APK v" + res.currentApkVersion + ").";
+  }
+};
+window.onApkDownloadProgress = function(pct) {
+  $("apkProgWrap").classList.remove("hidden");
+  $("apkProgText").textContent = "Downloading APK... " + pct + "%";
+  $("apkProgBar").style.width = pct + "%";
+};
+window.onApkInstallResult = function(ok, msg) {
+  $("apkUpdateBtn").disabled = false;
+  $("otaStatusMsg").textContent = msg || (ok ? "Installer opened" : "Failed");
+};
+
+window.addEventListener("DOMContentLoaded", () => {
+  initEmojiBar();
+  refreshDeviceInfo();
+  refreshLocalLanState();
+  sendHeartbeat();
+  syncRemoteConfig();
+  scanLanNow();
+  syncChat();
+  setInterval(refreshLocalLanState, 1200);
+  setInterval(pollSupabaseOffers, 2000);
+  setInterval(syncChat, 3500);
+  setInterval(refreshCloudPeers, 6000);
+  setInterval(sendHeartbeat, 20000);
+  setInterval(syncRemoteConfig, 30000);
+});
+</script>
+</body>
+</html>
