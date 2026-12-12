@@ -1,11 +1,11 @@
 {
-  "latestVersion": "0.4.0",
-  "notes": "Direct visual Google Emojis tray without text codes, persistent disk profile, and native OS notification sound.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.0/VIVEK_EDITOR_MediaGrab_Universal_v0.4.0.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.0/com.vivekeditor.mediagrab_0.4.0.ccx",
-  "ccxSha256": "ca7748451f5570e6d367d35962f09bc49c43053b88693bbaee0bb9f2f9b3e3fb",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.0/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "e2ddcf7c1f2430f0870942b20982866f0beb6327a1c5ed49b5481c8021c33d56",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.0/mediagrab_helper.py",
-  "helperMacSha256": "f0c16699edb0950828c33bb5ad7f23f908470fa64d482fffdbddf1bac838aacb"
+  "latestVersion": "0.4.1",
+  "notes": "Fixed duplicate devices per PC, accurate Mac/Windows OS detection, 25s heartbeat, and cleaner offline status handling.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/VIVEK_EDITOR_MediaGrab_Universal_v0.4.1.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/com.vivekeditor.mediagrab_0.4.1.ccx",
+  "ccxSha256": "189f57fec4f7bb51d148dd66d700e91296f5a9ec0794c9b7bd35149ccea42e88",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "216070f2cce53327a1d06068685e718c94e720bd933e488d8bc3cc75b0d80b4c",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.1/mediagrab_helper.py",
+  "helperMacSha256": "482f8d5dbb6094a22143d452c190943143634126cf0cc83f04f6227fac2ddaee"
 }
