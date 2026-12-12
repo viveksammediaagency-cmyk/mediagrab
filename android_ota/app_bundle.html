@@ -576,12 +576,9 @@ function renderTransfers() {
   }).join("");
 }
 
-async function sendToPeer(targetDid, ip, port) {
-  if (!hasNative()) return;
-  const raw = window.VivekNative.createOutgoingOffer(targetDid, ip, Number(port || 18496));
-  const res = JSON.parse(raw || "{}");
-  if (!res.ok) {
-    $("lanStatusMsg").textContent = res.error || "Send failed";
+async function finishOutgoingOffer(targetDid, ip, port, res) {
+  if (!res || !res.ok || !res.transfer) {
+    $("lanStatusMsg").textContent = (res && res.error) || "Send failed";
     return;
   }
   const tr = res.transfer;
@@ -605,6 +602,18 @@ async function sendToPeer(targetDid, ip, port) {
   }).catch(() => {});
   $("lanStatusMsg").textContent = "Offer bhej diya gaya hai! Samne wale PC par Accept par click karein.";
   refreshLocalLanState();
+}
+
+window.onIosOutgoingOffer = function(targetDid, ip, port, res) {
+  finishOutgoingOffer(targetDid, ip, port, res);
+};
+
+async function sendToPeer(targetDid, ip, port) {
+  if (!hasNative()) return;
+  const raw = window.VivekNative.createOutgoingOffer(targetDid, ip, Number(port || 18496));
+  const res = JSON.parse(raw || "{}");
+  if (res.asyncIos) return;
+  await finishOutgoingOffer(targetDid, ip, port, res);
 }
 
 function acceptTransfer(tid) {
@@ -691,8 +700,8 @@ async function sendHeartbeat() {
         device_id: deviceInfo.deviceId,
         editor_name: deviceInfo.editorName,
         host_name: deviceInfo.hostName,
-        account_name: "Android App",
-        os: "Android",
+        account_name: (deviceInfo.os === "iOS" ? "iOS App" : "Android App"),
+        os: deviceInfo.os || "Android",
         os_detail: deviceInfo.osDetail,
         premiere_version: "Mobile",
         app_version: "app-" + deviceInfo.apkVersion,
