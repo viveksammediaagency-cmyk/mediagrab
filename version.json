@@ -1,11 +1,11 @@
 {
-  "latestVersion": "0.4.2",
-  "notes": "Added LocalSend-style Wi-Fi Share (unlimited file size over local Wi-Fi into Downloads/VIVEK_MediaGrab/LocalShare), upload lock, Google Drive link button, and dashboard storage cleanup.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/VIVEK_EDITOR_MediaGrab_Universal_v0.4.2.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/com.vivekeditor.mediagrab_0.4.2.ccx",
-  "ccxSha256": "03fbc2e9345d74820431e6dfac5219556dd5c13956d8c9fe0aca653090e355ab",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "018c3c2557fdf4d6a3ec4b92e3932c79587a031cc8837c32aeabe5e8bdd3136a",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.2/mediagrab_helper.py",
-  "helperMacSha256": "a2f809287bf4e0c29ef29a94e379d983f4ebe374a0f4427be0adc236c6627e95"
+  "latestVersion": "0.4.3",
+  "notes": "Added Mobile Browser Wi-Fi Share (open PC link on phone to Accept & Download or Send to PC), 4MB TCP_NODELAY LAN speed, lan_offers popup fallback, and persistent profile reload fix.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/VIVEK_EDITOR_MediaGrab_Universal_v0.4.3.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/com.vivekeditor.mediagrab_0.4.3.ccx",
+  "ccxSha256": "9eb829ffd6da7c596157f8a7fbe3ed94ac87af52e4ff169149f3317cfa89f602",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "8f648e286d4e0da8324e04ee050e5b92e6a277a654582a5451b62cccc694aea6",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/mediagrab_helper.py",
+  "helperMacSha256": "9cce9b3c248aa0e7219c5424e6f6857f5d1e4dcd24b9fb935dad0032aa658e83"
 }
