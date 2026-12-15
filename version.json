@@ -1,11 +1,13 @@
 {
-  "latestVersion": "0.4.3",
-  "notes": "Added Mobile Browser Wi-Fi Share (open PC link on phone to Accept & Download or Send to PC), 4MB TCP_NODELAY LAN speed, lan_offers popup fallback, and persistent profile reload fix.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/VIVEK_EDITOR_MediaGrab_Universal_v0.4.3.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/com.vivekeditor.mediagrab_0.4.3.ccx",
-  "ccxSha256": "9eb829ffd6da7c596157f8a7fbe3ed94ac87af52e4ff169149f3317cfa89f602",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "8f648e286d4e0da8324e04ee050e5b92e6a277a654582a5451b62cccc694aea6",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.3/mediagrab_helper.py",
-  "helperMacSha256": "9cce9b3c248aa0e7219c5424e6f6857f5d1e4dcd24b9fb935dad0032aa658e83"
+  "latestVersion": "0.4.4",
+  "notes": "Fixed Failed to load Python DLL (_MEI python312.dll) error on Windows 11 using direct onedir helper bundle + auto VC++ runtime check.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/VIVEK_EDITOR_MediaGrab_Universal_v0.4.4.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/com.vivekeditor.mediagrab_0.4.4.ccx",
+  "ccxSha256": "63cfface8c9c61a3c81301a21be5567f2a3d186a314f07de19742d2a8cf505d3",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "beee6029514315ae48b40eff657d0d977b9c8180af82f30544c4968988e9c6d9",
+  "helperWinZipUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/VIVEK_MediaGrab_Helper_Win.zip",
+  "helperWinZipSha256": "1258978d58ba73a12d94573a0dbcb46e52feafd0000905359111d3a664f52de3",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/mediagrab_helper.py",
+  "helperMacSha256": "4e0c1d3d4376fd9662c7967e194f8cc06ba0f20a9bf539de429423ab03bbd33b"
 }
