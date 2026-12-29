@@ -1,13 +1,13 @@
 {
-  "latestVersion": "0.4.4",
-  "notes": "Fixed Failed to load Python DLL (_MEI python312.dll) error on Windows 11 using direct onedir helper bundle + auto VC++ runtime check.",
-  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/VIVEK_EDITOR_MediaGrab_Universal_v0.4.4.zip",
-  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/com.vivekeditor.mediagrab_0.4.4.ccx",
-  "ccxSha256": "63cfface8c9c61a3c81301a21be5567f2a3d186a314f07de19742d2a8cf505d3",
-  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/VIVEK_MediaGrab_Helper.exe",
-  "helperWinSha256": "beee6029514315ae48b40eff657d0d977b9c8180af82f30544c4968988e9c6d9",
-  "helperWinZipUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/VIVEK_MediaGrab_Helper_Win.zip",
-  "helperWinZipSha256": "1258978d58ba73a12d94573a0dbcb46e52feafd0000905359111d3a664f52de3",
-  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.4.4/mediagrab_helper.py",
-  "helperMacSha256": "4e0c1d3d4376fd9662c7967e194f8cc06ba0f20a9bf539de429423ab03bbd33b"
+  "latestVersion": "0.5.0",
+  "notes": "v0.5.0 UI & Features Upgrade: 1-Click Paste/Clear, Recent Grabs Re-Import, Downloads Folder button, Chat Quick-Reply chips, Golden Avatar Ring, plus auto-upgrade fix for stuck PCs/Macs.",
+  "downloadUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.5.0/VIVEK_EDITOR_MediaGrab_Universal_v0.5.0.zip",
+  "ccxUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.5.0/com.vivekeditor.mediagrab_0.5.0.ccx",
+  "ccxSha256": "690ab949f0f26cc2adc0b558c1b6e3a8dacd739fd4fbaa4627c9786aae248ee1",
+  "helperWinUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.5.0/VIVEK_MediaGrab_Helper.exe",
+  "helperWinSha256": "26f4c688cd6ede22919ccbacba43dd56b4049cdd036399f01b079b895336d6ae",
+  "helperWinZipUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.5.0/VIVEK_MediaGrab_Helper_Win.zip",
+  "helperWinZipSha256": "703a83da30810563c4d4e1aae8c695e6d577690d4f5290eef1ad77d450d77e9d",
+  "helperMacUrl": "https://github.com/viveksammediaagency-cmyk/mediagrab/releases/download/v0.5.0/mediagrab_helper.py",
+  "helperMacSha256": "446ddea380aec41a0734c186e8b1b60e2c18e8617e40663e8bac2bf389d22ded"
 }
